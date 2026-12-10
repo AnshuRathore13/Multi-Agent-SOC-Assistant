@@ -1,0 +1,57 @@
+[
+  {
+    "name": "APP_ENV",
+    "value": "production",
+    "slotSetting": false
+  },
+  {
+    "name": "LOG_LEVEL",
+    "value": "INFO",
+    "slotSetting": false
+  },
+  {
+    "name": "PYTHONPATH",
+    "value": "/app/src",
+    "slotSetting": false
+  },
+  {
+    "name": "WEBSITES_PORT",
+    "value": "8000",
+    "slotSetting": false
+  },
+  {
+    "name": "LLM_PROVIDER",
+    "value": "auto",
+    "slotSetting": false
+  },
+  {
+    "name": "VECTOR_STORE_PROVIDER",
+    "value": "auto",
+    "slotSetting": false
+  },
+  {
+    "name": "OPENAI_API_KEY",
+    "value": "<SET_VIA_KEY_VAULT_OR_CLI>",
+    "slotSetting": true
+  },
+  {
+    "name": "PINECONE_API_KEY",
+    "value": "<SET_VIA_KEY_VAULT_OR_CLI>",
+    "slotSetting": true
+  },
+  {
+    "name": "PINECONE_INDEX_NAME",
+    "value": "soc-playbooks",
+    "slotSetting": false
+  },
+  {
+    "name": "PINECONE_NAMESPACE",
+    "value": "incident-response",
+    "slotSetting": false
+  },
+  {
+    "name": "DATABASE_PATH",
+    "value": "/home/data/alerts.db",
+    "slotSetting": false
+  }
+]
