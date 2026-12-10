@@ -1,0 +1,35 @@
+services:
+  soc-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multi-agent-soc-assistant
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      # Override with real .env or host environment variables when available
+      APP_ENV: ${APP_ENV:-development}
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      VECTOR_STORE_PROVIDER: ${VECTOR_STORE_PROVIDER:-auto}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      PINECONE_API_KEY: ${PINECONE_API_KEY:-}
+      PINECONE_INDEX_NAME: ${PINECONE_INDEX_NAME:-soc-playbooks}
+      DATABASE_PATH: /app/data/alerts.db
+    volumes:
+      - ./data:/app/data
+      - ./playbooks:/app/playbooks:ro
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
